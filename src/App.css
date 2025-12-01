@@ -1,0 +1,287 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: url("https://media.istockphoto.com/id/665402038/photo/blue-sky-with-sunlight.jpg?s=612x612&w=0&k=20&c=IzMdR0hi4lH97NGOTHteIshh1Cck0BlYFegWBq7E9O4=")
+    center/cover no-repeat fixed;
+  padding: 16px;
+  position: relative;
+}
+
+.app-title {
+  text-align: center;
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.search-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+input {
+  flex: 1;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #1a73e8;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.weather-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.weather-header h2 {
+  font-size: 24px;
+  color: #202124;
+  font-weight: 500;
+}
+
+.save-btn {
+  background: transparent;
+  padding: 8px;
+  color: #1a73e8;
+  box-shadow: none;
+}
+
+.save-btn svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.save-btn:hover svg {
+  transform: scale(1.1);
+}
+
+.save-btn.active {
+  color: #d93025;
+}
+
+.weather-body {
+  text-align: center;
+}
+
+.weather-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  color: #1a73e8;
+}
+
+.weather-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.temperature {
+  font-size: 48px;
+  font-weight: 500;
+  color: #202124;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.weather-desc {
+  font-size: 15px;
+  color: #5f6368;
+  margin-bottom: 24px;
+  text-transform: capitalize;
+}
+
+.weather-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f3f4;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5f6368;
+  font-size: 14px;
+}
+
+.stat svg {
+  width: 20px;
+  height: 20px;
+  color: #1a73e8;
+}
+
+h2 {
+  font-size: 20px;
+  color: #000;;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.comparison-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.favorites-list {
+  display: grid;
+  gap: 12px;
+}
+
+.favorite-item {
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  color: #202124;
+}
+
+.favorite-item button {
+  padding: 8px;
+  background: transparent;
+  color: #d93025;
+}
+
+.favorite-item button:hover {
+  background: rgba(217, 48, 37, 0.1);
+}
+
+.error {
+  background: #fce8e6;
+  color: #d93025;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+  }
+
+  .weather-card {
+    padding: 20px;
+    
+  }
+
+  .temperature {
+    font-size: 42px;
+  }
+
+  .weather-stats {
+    gap: 24px;
+  }
+}
+
+.comparison-cards {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.comparison-cards .weather-card {
+  flex: 1;
+  min-width: 220px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .comparison-cards {
+    flex-direction: column;
+  }
+
+  .comparison-cards .weather-card {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .comparison-cards .weather-card:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.search-container {
+  position: relative;
+  flex: 1;
+}
+
+.search-container input {
+  width: 100%;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  margin-top: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.suggestion-item:hover {
+  background-color: #f1f3f4;
+}
+
+.fav-label {
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
